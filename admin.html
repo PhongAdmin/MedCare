@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi" data-contrast="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>MedCare Admin Portal v0.0.1.2-fix-web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#0F2439" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MedCare Admin" />
+  <link rel="manifest" href="admin-manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-logo-box" style="background:#2563EB;">✚</span>
+        <div>
+          <div style="font-weight:800; color:#fff;">TP TechLab</div>
+          <div style="font-size:11.5px; color:#94A3B8;">MedCare Admin Portal</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu quản trị">
+        <button type="button" class="sidebar-btn active" data-view="view-dashboard"><span>📊 Dashboard</span></button>
+        <button type="button" class="sidebar-btn" data-view="view-users"><span>👥 User-Account</span></button>
+        <button type="button" class="sidebar-btn super-only hidden" data-view="view-managers"><span>🛡️ Manager-Account</span></button>
+        <button type="button" class="sidebar-btn" data-view="view-information"><span>📰 Information</span></button>
+        <button type="button" class="sidebar-btn super-only hidden" data-view="view-approve">
+          <span>✅ Duyệt báo</span>
+          <span class="badge-count" id="pending-badge">0</span>
+        </button>
+        <button type="button" class="sidebar-btn super-only hidden" data-view="view-authority"><span>🔑 Authority</span></button>
+        <button type="button" class="sidebar-btn backup-only hidden" data-view="view-backup"><span>💾 Back-up</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-danger w-100" id="btn-sidebar-logout">↩ Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="app-topbar">
+        <div class="topbar-inner">
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <button type="button" class="mobile-menu-btn" id="btn-mobile-menu">☰ Menu</button>
+            <strong style="color:var(--admin-blue); font-size:14px;">MEDCARE ADMIN</strong>
+          </div>
+
+          <div class="a11y-controls liquid-glass">
+            <span class="a11y-label">Cỡ chữ:</span>
+            <input type="range" id="font-scale-slider" min="100" max="150" step="5" value="100" class="scale-slider" />
+            <span id="font-scale-val" class="scale-val-badge">100%</span>
+            <button type="button" class="btn-a11y" id="toggle-contrast">◐ Tương phản</button>
+          </div>
+
+          <div class="user-info-widget">
+            <div class="user-info-trigger liquid-glass" id="admin-info-trigger" role="button" tabindex="0">
+              <img src="assets/avatar.png" alt="Admin Avatar" class="avatar-sm" />
+              <span id="admin-trigger-name" class="trigger-name">Quản trị viên</span>
+            </div>
+            <div class="user-info-dropdown liquid-glass hidden" id="admin-info-dropdown">
+              <div style="text-align:center;">
+                <img src="assets/avatar.png" alt="Admin Avatar" class="avatar-lg" />
+                <h4 id="admin-p-name" class="mb-1">-</h4>
+              </div>
+              <div class="profile-summary-card">
+                <p><strong>Ngày sinh:</strong> <span id="admin-p-dob">-</span></p>
+                <p><strong>CCCD:</strong> <span id="admin-p-cccd">-</span></p>
+                <p><strong>Đơn vị:</strong> <span id="admin-p-unit">-</span></p>
+                <p><strong>Chức vụ:</strong> <span id="admin-p-pos">-</span></p>
+                <p><strong>Gmail/SĐT:</strong> <span id="admin-p-contact">-</span></p>
+                <p><strong>Quyền hạn:</strong> <strong id="admin-p-role" style="color:var(--med-primary-dark);">-</strong></p>
+              </div>
+              <p style="font-size:11.5px; color:var(--danger-text); margin-bottom:0.65rem;">*Thông tin quản trị chỉ được thay đổi bởi mục Authority / Quản trị tổng.</p>
+              <button type="button" class="btn-danger w-100" id="btn-admin-logout">Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content-area">
+
+        <section class="view-section active" id="view-dashboard">
+          <div class="heading-block">
+            <h1 class="section-title">📊 Dashboard Phân tích Dữ liệu</h1>
+            <p class="section-subtitle-compact">Chỉ số người dùng & nhật ký thời gian thực.</p>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h3 class="chart-title">Mức thu phóng cỡ chữ phổ biến (Top 3)</h3>
+              <div id="chart-font-scales"></div>
+            </div>
+            <div class="chart-card">
+              <h3 class="chart-title">Triệu chứng đau nhiều nhất (Top 5)</h3>
+              <div id="chart-symptoms"></div>
+            </div>
+            <div class="chart-card">
+              <h3 class="chart-title">Độ tuổi phổ biến người dùng (Top 5)</h3>
+              <div id="chart-ages"></div>
+            </div>
+          </div>
+
+          <div class="chart-card mb-2">
+            <h3 class="chart-title">Vùng cơ thể được quan tâm (Sắp xếp cao → thấp, kéo ngang/dọc)</h3>
+            <div class="scroll-box-2d">
+              <div class="horizontal-bp-strip" id="list-body-parts"></div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h3 class="chart-title">❤️ Bài báo nhiều lượt tim/lưu nhất (Top 5)</h3>
+              <div id="list-top-articles"></div>
+            </div>
+            <div class="chart-card">
+              <h3 class="chart-title">🔗 Trang web chính thống hay ánh xạ</h3>
+              <div id="list-top-portals"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-users">
+          <div class="heading-block">
+            <h1 class="section-title">👥 Quản lý User-Account</h1>
+            <p class="section-subtitle-compact">Hồ sơ bệnh nhân & xem chi tiết Liquid Glass.</p>
+          </div>
+
+          <div class="card liquid-glass" style="margin-top:0;">
+            <div class="form-group">
+              <input type="text" id="search-user-input" class="form-control" placeholder="🔍 Tìm theo Tên, CCCD, SĐT hoặc Gmail..." />
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Tên người dùng</th>
+                    <th>Số điện thoại</th>
+                    <th>Lần truy cập gần nhất</th>
+                    <th>Chi tiết</th>
+                  </tr>
+                </thead>
+                <tbody id="user-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-managers">
+          <div class="heading-block">
+            <h1 class="section-title">🛡️ Quản lý Manager-Account</h1>
+            <p class="section-subtitle-compact">Tài khoản quản trị (chỉ Quản trị tổng).</p>
+          </div>
+
+          <div class="card liquid-glass" style="margin-top:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; margin-bottom:0.9rem;">
+              <strong>Danh sách tài khoản quản trị nội bộ</strong>
+              <button type="button" class="btn-primary btn-sm" id="btn-open-create-manager">+ Tạo tài khoản quản trị</button>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Tài khoản</th>
+                    <th>Họ và tên</th>
+                    <th>Đơn vị / Chức vụ</th>
+                    <th>Liên hệ</th>
+                    <th>Vai trò</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="manager-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-information">
+          <div class="heading-block">
+            <h1 class="section-title">📰 Quản lý Information (Báo y tế)</h1>
+            <p class="section-subtitle-compact">Soạn thảo, kéo RSS, lịch sử & phản ánh.</p>
+          </div>
+
+          <div class="card liquid-glass" style="margin-top:0;">
+            <div class="info-tabs">
+              <button type="button" class="tab-btn active" data-tab="tab-add-news" id="info-tab-btn-add">✏️ Thêm bài viết</button>
+              <button type="button" class="tab-btn" data-tab="tab-history">📚 Lịch sử bài viết</button>
+              <button type="button" class="tab-btn" data-tab="tab-feedback">💬 Câu hỏi phản ánh</button>
+              <button type="button" class="tab-btn" data-tab="tab-liked">❤️ Bài báo đã thích</button>
+              <button type="button" class="tab-btn" data-tab="tab-search-disease">🔍 Tìm theo bệnh lý</button>
+            </div>
+
+            <div id="tab-add-news" class="info-tab-content active">
+              <div id="news-edit-locked-msg" class="auth-alert error hidden">Tài khoản của bạn chưa được cấp quyền Thêm/Sửa/Xóa bài báo y tế (liên hệ Quản trị tổng).</div>
+              <div id="news-editor-form-wrap">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+                  <span style="font-size:0.86em; color:var(--text-secondary);">Hỗ trợ bôi đen đổi cỡ chữ, màu sắc, căn lề, giãn dòng, tải ảnh và kéo RSS.</span>
+                  <button type="button" class="btn-secondary btn-sm" id="btn-fetch-rss">🌐 Kéo tin RSS Bộ Y tế / SKĐS</button>
+                </div>
+
+                <input type="hidden" id="art-edit-id" value="" />
+                <div class="form-group">
+                  <label class="form-label" for="art-title">Tiêu đề bài báo *</label>
+                  <input type="text" id="art-title" class="form-control" placeholder="Tiêu đề..." />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="art-tags">Từ khóa bệnh lý (phân cách dấu phẩy)</label>
+                  <input type="text" id="art-tags" class="form-control" placeholder="Ví dụ: tăng huyết áp, đau đầu, tim mạch" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Hình ảnh minh họa (Tải từ máy hoặc nhập đường dẫn)</label>
+                  <div class="row-field">
+                    <input type="text" id="art-image" class="form-control" value="assets/banner-medcare.png" />
+                    <input type="file" id="art-image-file" accept="image/*" style="display:none;" />
+                    <button type="button" class="btn-secondary btn-sm" id="btn-upload-art-img">📤 Tải ảnh lên</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nội dung bài báo *</label>
+                  <div class="rte-wrapper">
+                    <div class="rte-toolbar">
+                      <button type="button" class="rte-btn" data-cmd="bold" title="In đậm"><b>B</b></button>
+                      <button type="button" class="rte-btn" data-cmd="italic" title="In nghiêng"><i>I</i></button>
+                      <button type="button" class="rte-btn" data-cmd="underline" title="Gạch chân"><u>U</u></button>
+                      <button type="button" class="rte-btn" data-cmd="strikeThrough" title="Gạch ngang"><s>S</s></button>
+                      <select class="rte-select" id="rte-fontsize" title="Cỡ chữ đoạn bôi đen">
+                        <option value="">Cỡ chữ</option>
+                        <option value="2">Nhỏ</option>
+                        <option value="3">Thường</option>
+                        <option value="4">Lớn</option>
+                        <option value="5">Rất lớn</option>
+                        <option value="6">Tiêu đề</option>
+                      </select>
+                      <input type="color" id="rte-color" class="rte-btn" value="#0F2926" title="Màu chữ" style="width:38px; padding:2px;" />
+                      <input type="color" id="rte-bg" class="rte-btn" value="#FEF08A" title="Màu đánh dấu" style="width:38px; padding:2px;" />
+                      <button type="button" class="rte-btn" data-cmd="justifyLeft" title="Căn trái">⬅</button>
+                      <button type="button" class="rte-btn" data-cmd="justifyCenter" title="Căn giữa">⬌</button>
+                      <button type="button" class="rte-btn" data-cmd="justifyRight" title="Căn phải">➡</button>
+                      <button type="button" class="rte-btn" data-cmd="insertUnorderedList" title="Danh sách chấm">• List</button>
+                      <button type="button" class="rte-btn" data-cmd="insertOrderedList" title="Danh sách số">1. List</button>
+                      <button type="button" class="rte-btn" id="rte-lineheight" title="Đổi giãn dòng">↕ Giãn dòng</button>
+                      <button type="button" class="rte-btn" id="rte-insert-link" title="Chèn link">🔗 Link</button>
+                      <button type="button" class="rte-btn" id="rte-insert-img" title="Chèn ảnh">🖼️ Ảnh</button>
+                      <button type="button" class="rte-btn" data-cmd="removeFormat" title="Xóa kiểu">✖ Xóa kiểu</button>
+                    </div>
+                    <div id="art-editor" class="rte-editor" contenteditable="true" data-placeholder="Nhập nội dung bài báo y tế tại đây..."></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="art-source">Nguồn (Gắn link nếu có, để trống sẽ hiện "Được viết bởi MedCare.")</label>
+                  <input type="text" id="art-source" class="form-control" placeholder="https://moh.gov.vn/..." />
+                </div>
+                <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" id="btn-save-article">💾 Lưu bài báo</button>
+                  <button type="button" class="btn-secondary hidden" id="btn-cancel-edit-art">Hủy sửa</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-history" class="info-tab-content">
+              <div id="admin-articles-history" class="news-list"></div>
+            </div>
+
+            <div id="tab-feedback" class="info-tab-content">
+              <div id="admin-feedback-list" style="max-height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:0.6rem;"></div>
+            </div>
+
+            <div id="tab-liked" class="info-tab-content">
+              <div id="admin-liked-list" class="news-list"></div>
+            </div>
+
+            <div id="tab-search-disease" class="info-tab-content">
+              <input type="text" id="admin-disease-search" class="form-control mb-2" placeholder="Nhập tên bệnh lý hoặc triệu chứng cần tìm..." />
+              <div id="admin-disease-results" class="news-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-approve">
+          <div class="heading-block">
+            <h1 class="section-title">✅ Duyệt báo (Chỉ Quản trị tổng)</h1>
+            <p class="section-subtitle-compact">Kiểm duyệt bài viết chờ xuất bản.</p>
+          </div>
+          <div class="card liquid-glass" style="margin-top:0;">
+            <div id="pending-articles-list" class="news-list"></div>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-authority">
+          <div class="heading-block">
+            <h1 class="section-title">🔑 Authority - Phân quyền Hệ thống</h1>
+            <p class="section-subtitle-compact">Cấp/thu hồi quyền cho từng quản trị viên.</p>
+          </div>
+          <div class="card liquid-glass" style="margin-top:0;">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Tài khoản</th>
+                    <th>Vai trò</th>
+                    <th>Sửa User-Account</th>
+                    <th>Sửa Báo y tế</th>
+                    <th>Truy cập Back-up</th>
+                    <th>Lưu</th>
+                  </tr>
+                </thead>
+                <tbody id="authority-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-backup">
+          <div class="heading-block">
+            <h1 class="section-title">💾 Back-up & Sao lưu Hệ thống</h1>
+            <p class="section-subtitle-compact">Đóng gói toàn bộ dữ liệu & nhật ký thành .zip.</p>
+          </div>
+          <div class="card liquid-glass" style="margin-top:0;">
+            <button type="button" class="btn-primary mb-2" id="btn-create-backup">📦 Tạo bản sao lưu hệ thống ngay</button>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Tên tệp sao lưu</th>
+                    <th>Dung lượng (KB)</th>
+                    <th>Thời gian tạo</th>
+                    <th>Tải xuống</th>
+                  </tr>
+                </thead>
+                <tbody id="backup-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <p class="brand-credits">Powered by MedCare &nbsp;|&nbsp; Developed by TP TechLab’s team</p>
+        <p>Liên hệ tư vấn: <strong>0564067036</strong></p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="user-detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-content liquid-glass">
+      <h2 class="section-title mb-2">Chi tiết Tài khoản Người dùng</h2>
+      <input type="hidden" id="ud-id" />
+      <div class="form-group"><label class="form-label">Đầy đủ họ và tên</label><input type="text" id="ud-name" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Ngày tháng năm sinh</label><input type="date" id="ud-dob" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Địa chỉ</label><input type="text" id="ud-address" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Số CCCD</label><input type="text" id="ud-cccd" class="form-control" readonly /></div>
+      <div class="form-group"><label class="form-label">Số điện thoại</label><input type="tel" id="ud-phone" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Gmail</label><input type="email" id="ud-email" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Mật khẩu (Chỉ hiển thị cho Quản trị tổng)</label><input type="text" id="ud-pass" class="form-control" readonly /></div>
+      <div class="form-group"><label class="form-label">Lần truy cập gần nhất</label><input type="text" id="ud-last" class="form-control" readonly /></div>
+      <div class="btn-stack mt-2">
+        <button type="button" class="btn-primary w-100 hidden" id="btn-ud-save">💾 Lưu thay đổi</button>
+        <button type="button" class="btn-danger w-100 hidden" id="btn-ud-delete">🗑️ Xóa tài khoản này</button>
+        <button type="button" class="btn-secondary w-100" id="btn-ud-close">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="manager-modal" role="dialog" aria-modal="true">
+    <div class="modal-content liquid-glass">
+      <h2 class="section-title mb-2" id="mm-title">Tạo tài khoản Quản trị</h2>
+      <input type="hidden" id="mm-id" value="" />
+      <div class="form-group"><label class="form-label">Tên đăng nhập *</label><input type="text" id="mm-username" class="form-control" /></div>
+      <div class="form-group"><label class="form-label" id="mm-pass-label">Mật khẩu *</label><input type="password" id="mm-password" class="form-control" placeholder="Nhập mật khẩu..." /></div>
+      <div class="form-group"><label class="form-label">Đầy đủ họ và tên *</label><input type="text" id="mm-fullname" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Ngày sinh</label><input type="date" id="mm-dob" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Số CCCD</label><input type="text" id="mm-cccd" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Đơn vị công tác</label><input type="text" id="mm-unit" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Chức vụ</label><input type="text" id="mm-pos" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Gmail / SĐT</label><input type="text" id="mm-contact" class="form-control" /></div>
+      <div class="btn-stack mt-2">
+        <button type="button" class="btn-primary w-100" id="btn-mm-submit">💾 Lưu tài khoản</button>
+        <button type="button" class="btn-secondary w-100" id="btn-mm-close">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

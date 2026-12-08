@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi" data-contrast="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Đăng nhập / Đăng ký - MedCare VN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#0D9488" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MedCare VN" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+</head>
+<body class="auth-page-body">
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-mini">
+        <span class="brand-logo-box">✚</span>
+        <span>MedCare VN</span>
+      </a>
+      <div class="a11y-controls liquid-glass">
+        <span class="a11y-label">Cỡ chữ:</span>
+        <input type="range" id="font-scale-slider" min="100" max="150" step="5" value="100" class="scale-slider" />
+        <span id="font-scale-val" class="scale-val-badge">100%</span>
+        <button type="button" class="btn-a11y" id="toggle-contrast">◐ Tương phản</button>
+      </div>
+      <a href="index.html" class="btn-secondary btn-sm">← Trang chủ</a>
+    </div>
+  </header>
+
+  <main class="auth-center-wrap">
+    <div class="auth-card liquid-glass">
+      <div id="user-auth-alert" class="auth-alert hidden"></div>
+
+      <div id="page-login-box">
+        <h1 class="section-title mb-1">Đăng nhập Người dùng</h1>
+        <p class="mb-2" style="color:var(--text-secondary); font-size:0.9em;">Nhập Số CCCD và Mật khẩu đã đăng ký.</p>
+        <form id="user-login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-cccd">Số CCCD</label>
+            <input type="text" id="login-cccd" class="form-control" placeholder="Nhập 12 số CCCD" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Mật khẩu</label>
+            <input type="password" id="login-password" class="form-control" placeholder="Nhập mật khẩu" required />
+          </div>
+          <div class="btn-stack mt-2">
+            <button type="submit" class="btn-primary w-100">Đăng nhập</button>
+            <button type="button" class="btn-secondary w-100" id="btn-switch-register">Chưa có tài khoản? Đăng ký ngay</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="page-register-box" class="hidden">
+        <h1 class="section-title mb-1">Đăng ký Tài khoản</h1>
+        <p class="mb-2" style="color:var(--text-secondary); font-size:0.9em;">Điền thông tin cá nhân để sử dụng đầy đủ tiện ích MedCare.</p>
+        <form id="user-register-form">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Đầy đủ họ và tên *</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="Ví dụ: Đặng Thanh Phong" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-dob">Ngày tháng năm sinh *</label>
+            <input type="date" id="reg-dob" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-address">Địa chỉ *</label>
+            <input type="text" id="reg-address" class="form-control" placeholder="Tỉnh/Thành phố, Quận/Huyện" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-cccd">Số CCCD *</label>
+            <input type="text" id="reg-cccd" class="form-control" placeholder="9 đến 12 chữ số" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">Số điện thoại (Bắt buộc) *</label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="Ví dụ: 0564067036" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Gmail (Không bắt buộc)</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="tenban@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-pass">Mật khẩu *</label>
+            <input type="password" id="reg-pass" class="form-control" placeholder="Tối thiểu 4 ký tự" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-pass2">Xác nhận lại mật khẩu *</label>
+            <input type="password" id="reg-pass2" class="form-control" placeholder="Nhập lại mật khẩu" required />
+          </div>
+          <div class="btn-stack mt-2">
+            <button type="submit" class="btn-primary w-100">Hoàn tất Đăng ký</button>
+            <button type="button" class="btn-secondary w-100" id="btn-switch-login">Đã có tài khoản? Quay lại Đăng nhập</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="brand-credits">Powered by MedCare &nbsp;|&nbsp; Developed by TP TechLab’s team</p>
+    <p>Liên hệ tư vấn: <strong>0564067036</strong></p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi" data-contrast="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>MedCare VN v0.0.1.2-fix-web - Nền tảng Hỗ trợ Y tế Trực tuyến</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#0D9488" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MedCare VN" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+</head>
+<body class="user-body">
+
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand-mini" id="brand-home-link">
+        <span class="brand-logo-box">✚</span>
+        <span>MedCare VN</span>
+      </a>
+
+      <div class="a11y-controls liquid-glass" role="region" aria-label="Điều chỉnh cỡ chữ và tương phản">
+        <span class="a11y-label">Cỡ chữ:</span>
+        <input type="range" id="font-scale-slider" min="100" max="150" step="5" value="100" class="scale-slider" aria-label="Thanh kéo cỡ chữ" />
+        <span id="font-scale-val" class="scale-val-badge">100%</span>
+        <button type="button" class="btn-a11y" id="toggle-contrast">◐ Tương phản</button>
+      </div>
+
+      <div class="user-info-widget">
+        <div class="user-info-trigger liquid-glass" id="user-info-trigger" tabindex="0" role="button" aria-label="Thông tin tài khoản">
+          <img src="assets/avatar.png" alt="Avatar" class="avatar-sm" />
+          <span id="trigger-username" class="trigger-name">Khách</span>
+        </div>
+
+        <div class="user-info-dropdown liquid-glass hidden" id="user-info-dropdown">
+          <div id="logged-out-view">
+            <h4 class="mb-1" style="color:var(--med-primary-dark);">Tài khoản MedCare</h4>
+            <p class="mb-2" style="font-size:13px; color:var(--text-secondary);">Đăng nhập để lưu hồ sơ cá nhân, bài viết yêu thích và lịch sử tra cứu.</p>
+            <div class="btn-stack">
+              <a href="login.html?mode=login" class="btn-primary w-100">Đăng nhập</a>
+              <a href="login.html?mode=register" class="btn-secondary w-100">Đăng ký tài khoản mới</a>
+            </div>
+          </div>
+
+          <div id="logged-in-view" class="hidden">
+            <div style="text-align:center;">
+              <img src="assets/avatar.png" alt="Avatar" class="avatar-lg" />
+              <h4 id="profile-name" class="mb-1">Người dùng</h4>
+            </div>
+            <div class="profile-summary-card">
+              <p><strong>CCCD:</strong> <span id="profile-cccd">-</span></p>
+              <p><strong>Ngày sinh:</strong> <span id="profile-dob">-</span></p>
+              <p><strong>SĐT:</strong> <span id="profile-phone">-</span></p>
+              <p><strong>Địa chỉ:</strong> <span id="profile-address">-</span></p>
+              <p><strong>Gmail:</strong> <span id="profile-email">-</span></p>
+            </div>
+            <div class="btn-stack">
+              <button type="button" class="btn-secondary w-100" id="btn-edit-profile">✏️ Chỉnh sửa thông tin</button>
+              <button type="button" class="btn-danger w-100" id="btn-logout">Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="modal hidden" id="edit-profile-modal" role="dialog" aria-modal="true">
+    <div class="modal-content liquid-glass">
+      <h2 class="section-title mb-1">Chỉnh sửa thông tin cá nhân</h2>
+      <p class="mb-2" style="font-size:0.88em; color:var(--text-secondary);">Ấn <strong>Thay đổi</strong> ở từng ô cần sửa rồi bấm <strong>Lưu thông tin mới</strong>.</p>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-name">Đầy đủ họ và tên</label>
+        <div class="row-field">
+          <input type="text" id="edit-name" class="form-control" readonly />
+          <button type="button" class="btn-secondary btn-sm btn-edit-field" data-target="edit-name">Thay đổi</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-dob">Ngày tháng năm sinh</label>
+        <div class="row-field">
+          <input type="date" id="edit-dob" class="form-control" readonly />
+          <button type="button" class="btn-secondary btn-sm btn-edit-field" data-target="edit-dob">Thay đổi</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-address">Địa chỉ</label>
+        <div class="row-field">
+          <input type="text" id="edit-address" class="form-control" readonly />
+          <button type="button" class="btn-secondary btn-sm btn-edit-field" data-target="edit-address">Thay đổi</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-cccd">Số CCCD (Cố định)</label>
+        <input type="text" id="edit-cccd" class="form-control" readonly disabled />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-phone">Số điện thoại (Bắt buộc)</label>
+        <div class="row-field">
+          <input type="tel" id="edit-phone" class="form-control" readonly />
+          <button type="button" class="btn-secondary btn-sm btn-edit-field" data-target="edit-phone">Thay đổi</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-email">Gmail</label>
+        <div class="row-field">
+          <input type="email" id="edit-email" class="form-control" readonly />
+          <button type="button" class="btn-secondary btn-sm btn-edit-field" data-target="edit-email">Thay đổi</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edit-new-pass">Mật khẩu mới (Để trống nếu không đổi)</label>
+        <div class="row-field">
+          <input type="password" id="edit-new-pass" class="form-control" placeholder="Nhập mật khẩu mới..." readonly />
+          <button type="button" class="btn-secondary btn-sm btn-edit-field" data-target="edit-new-pass">Thay đổi</button>
+        </div>
+      </div>
+
+      <div class="btn-stack mt-2">
+        <button type="button" class="btn-primary w-100" id="btn-save-profile">💾 Lưu thông tin mới</button>
+        <button type="button" class="btn-secondary w-100" id="btn-close-edit">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="container">
+
+    <section class="view-section active" id="view-home">
+      <div class="card liquid-glass">
+        <div class="heading-block">
+          <h1 class="section-title">Trang chủ MedCare</h1>
+          <p class="section-subtitle-compact">Giới thiệu thương hiệu & hướng dẫn nhanh.</p>
+        </div>
+
+        <div class="hero-banner-wrap">
+          <img src="assets/banner-medcare.png" alt="Banner MedCare VN" class="hero-banner-img" width="1120" height="310" fetchpriority="high" />
+        </div>
+
+        <div class="medical-disclaimer-banner">
+          <strong>ⓘ Lưu ý:</strong> Kết quả chỉ mang tính tham khảo và không thay thế chẩn đoán y khoa chính thức. Hệ thống đã nhận diện cỡ chữ gốc trên thiết bị của bạn: <strong id="device-font-info">16px</strong>.
+        </div>
+
+        <h2 style="font-size:1.08em; font-weight:800; color:var(--med-primary-dark); margin-bottom:0.35rem;">Chọn nhanh tính năng</h2>
+        <div class="feature-cards-grid">
+          <button type="button" class="feature-box" data-goto="view-symptoms">
+            <span class="feature-box-icon">🩺</span>
+            <span class="feature-box-title">Triệu chứng</span>
+            <span class="feature-box-desc">Mô tả biểu hiện để đối chiếu trực tiếp nguồn Bộ Y tế, Cục KCB & WHO.</span>
+          </button>
+
+          <button type="button" class="feature-box" data-goto="view-bodymap">
+            <span class="feature-box-icon">🧍</span>
+            <span class="feature-box-title">Cơ thể</span>
+            <span class="feature-box-desc">Chạm trực tiếp vào vùng cơ thể khó chịu trên bản đồ để chọn triệu chứng.</span>
+          </button>
+
+          <button type="button" class="feature-box" data-goto="view-news">
+            <span class="feature-box-icon">📰</span>
+            <span class="feature-box-title">Báo y tế</span>
+            <span class="feature-box-desc">Đọc tin y khoa chính thống đã kiểm duyệt, tìm bệnh lý và lưu bài đã thích.</span>
+          </button>
+
+          <button type="button" class="feature-box" data-goto="view-feedback">
+            <span class="feature-box-icon">💬</span>
+            <span class="feature-box-title">Góp ý</span>
+            <span class="feature-box-desc">Gửi câu hỏi hoặc phản ánh trực tiếp tới đội ngũ quản trị MedCare.</span>
+          </button>
+        </div>
+
+        <div class="hero-banner-wrap" style="margin-bottom:0;">
+          <img src="assets/poster-huongdan.png" alt="Poster hướng dẫn sử dụng MedCare" class="poster-img" width="1120" height="300" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section" id="view-symptoms">
+      <div class="card liquid-glass">
+        <div class="heading-block">
+          <h2 class="section-title">Mô tả triệu chứng</h2>
+          <p class="section-subtitle-compact">Tra cứu nguồn y tế chính thống.</p>
+        </div>
+
+        <div class="medical-disclaimer-banner">
+          <strong>ⓘ Lưu ý:</strong> Kết quả chỉ mang tính tham khảo và không thay thế chẩn đoán y khoa chính thức.
+        </div>
+
+        <div class="popular-row" id="popular-symptoms-row">
+          <span style="font-size:0.84em; font-weight:700; color:var(--text-muted);">Tra cứu phổ biến:</span>
+        </div>
+
+        <form id="symptom-form">
+          <div class="form-group">
+            <label for="symptom-input" class="form-label">Mô tả chi tiết tình trạng đang gặp:</label>
+            <textarea id="symptom-input" rows="3" class="form-control auto-expand" placeholder="Ví dụ: Đau đầu âm ỉ vùng thái dương, chóng mặt khi đứng dậy..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-100">🔍 Tra cứu Nguồn Chính Thống</button>
+        </form>
+
+        <div id="result-container" class="mt-3" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="view-section" id="view-bodymap">
+      <div class="card liquid-glass">
+        <div class="heading-block">
+          <h2 class="section-title">Bản đồ cơ thể</h2>
+          <p class="section-subtitle-compact">Chạm vùng đau để chọn triệu chứng.</p>
+        </div>
+
+        <div class="bodymap-grid">
+          <div class="svg-body-card">
+            <div style="font-size:0.84em; font-weight:700; color:var(--med-primary-dark); margin-bottom:0.4rem;">Chạm trực tiếp vào vùng cơ thể</div>
+            <svg viewBox="0 0 200 390" class="body-svg" role="img" aria-label="Bản đồ cơ thể tương tác">
+              <circle cx="100" cy="42" r="28" class="body-zone active" data-part="head"><title>Đầu, Mắt & Tai Mũi Họng</title></circle>
+              <rect x="86" y="72" width="28" height="24" rx="8" class="body-zone" data-part="neck"><title>Cổ, Họng & Hô hấp trên</title></rect>
+              <rect x="60" y="98" width="80" height="62" rx="16" class="body-zone" data-part="chest"><title>Ngực, Tim mạch & Phổi</title></rect>
+              <rect x="64" y="164" width="72" height="58" rx="14" class="body-zone" data-part="abdomen"><title>Bụng, Dạ dày & Gan mật</title></rect>
+              <rect x="28" y="102" width="26" height="110" rx="12" class="body-zone" data-part="limbs-upper"><title>Vai, Cột sống & Cánh tay</title></rect>
+              <rect x="146" y="102" width="26" height="110" rx="12" class="body-zone" data-part="limbs-upper"><title>Vai, Cột sống & Cánh tay</title></rect>
+              <rect x="65" y="228" width="30" height="145" rx="14" class="body-zone" data-part="limbs-lower"><title>Khớp gối, Chân & Bàn chân</title></rect>
+              <rect x="105" y="228" width="30" height="145" rx="14" class="body-zone" data-part="limbs-lower"><title>Khớp gối, Chân & Bàn chân</title></rect>
+            </svg>
+          </div>
+
+          <div class="part-grid" id="part-button-group">
+            <button type="button" class="part-btn active" data-part="head">🧠 Đầu, Mắt & Tai Mũi Họng</button>
+            <button type="button" class="part-btn" data-part="neck">🗣️ Cổ, Họng & Hô hấp trên</button>
+            <button type="button" class="part-btn" data-part="chest">❤️ Ngực, Tim mạch & Phổi</button>
+            <button type="button" class="part-btn" data-part="abdomen">🩺 Bụng, Dạ dày & Gan mật</button>
+            <button type="button" class="part-btn" data-part="limbs-upper">💪 Vai, Cột sống & Cánh tay</button>
+            <button type="button" class="part-btn" data-part="limbs-lower">🦵 Khớp gối, Chân & Bàn chân</button>
+          </div>
+
+          <div class="quick-symptoms-box">
+            <label class="form-label">Gợi ý tại <strong id="current-part-label">Đầu, Mắt & Tai Mũi Họng</strong>:</label>
+            <div id="symptom-chips" class="chip-container"></div>
+
+            <div class="selected-tray" id="selected-symptoms-tray">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong>Triệu chứng đang chọn:</strong>
+                <button type="button" class="btn-secondary btn-sm" id="btn-clear-chips" style="min-height:28px; padding:2px 8px;">Xóa hết</button>
+              </div>
+              <div id="selected-chips-list" style="color:var(--text-secondary);">Chưa chọn triệu chứng nào (sẽ tra cứu theo vùng cơ thể).</div>
+            </div>
+
+            <button type="button" class="btn-primary w-100 mt-2" id="btn-bodymap-search">Tra cứu triệu chứng đã chọn →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section" id="view-news">
+      <div class="card liquid-glass">
+        <div class="news-header-box liquid-glass">
+          <h2 class="section-title" style="margin:0;">Báo MedCare</h2>
+          <p class="section-subtitle-compact" style="margin:0.2rem auto 0;">Tin y tế chính thống đã kiểm duyệt.</p>
+        </div>
+
+        <div class="news-filter-bar">
+          <button type="button" class="tab-btn active" id="news-tab-all">📰 Tất cả bài báo</button>
+          <button type="button" class="tab-btn" id="news-tab-liked">❤️ Bài đã thích</button>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="news-search" class="form-control" placeholder="🔍 Tìm kiếm bài báo theo tên bệnh hoặc triệu chứng..." />
+        </div>
+
+        <div class="news-list" id="news-list">
+          <p style="color:var(--text-muted);">Đang tải danh sách bài báo...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section" id="view-feedback">
+      <div class="card liquid-glass">
+        <div class="heading-block">
+          <h2 class="section-title">Góp ý / Phản ánh</h2>
+          <p class="section-subtitle-compact">Đóng góp cải thiện MedCare VN.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="feedback-input" class="form-label">Nội dung góp ý của bạn:</label>
+          <textarea id="feedback-input" class="form-control auto-expand" rows="1" placeholder="Nhập nội dung phản ánh (tự động giãn chiều cao theo số dòng)..."></textarea>
+        </div>
+        <button type="button" class="btn-primary" id="btn-send-feedback">📩 Gửi phản ánh</button>
+        <div id="feedback-msg" class="auth-alert success mt-2 hidden">Cảm ơn bạn đã đóng góp ý kiến!</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="bottom-nav-wrapper">
+    <nav class="bottom-nav liquid-glass" aria-label="Điều hướng chính">
+      <button type="button" class="nav-btn active" data-view="view-home"><span class="nav-ico">🏠</span><span>Trang chủ</span></button>
+      <button type="button" class="nav-btn" data-view="view-symptoms"><span class="nav-ico">🩺</span><span>Triệu chứng</span></button>
+      <button type="button" class="nav-btn" data-view="view-bodymap"><span class="nav-ico">🧍</span><span>Cơ thể</span></button>
+      <button type="button" class="nav-btn" data-view="view-news"><span class="nav-ico">📰</span><span>Báo y tế</span></button>
+      <button type="button" class="nav-btn" data-view="view-feedback"><span class="nav-ico">💬</span><span>Góp ý</span></button>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="brand-credits">Powered by MedCare &nbsp;|&nbsp; Developed by TP TechLab’s team</p>
+      <p>Liên hệ tư vấn: <strong>0564067036</strong></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

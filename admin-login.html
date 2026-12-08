@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" data-contrast="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Đăng nhập Quản trị - MedCare Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#0F2439" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MedCare Admin" />
+  <link rel="manifest" href="admin-manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+</head>
+<body class="auth-page-body">
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <span class="brand-logo-box" style="background:#0F2439;">🛡</span>
+        <span>MedCare Admin Portal</span>
+      </div>
+      <div class="a11y-controls liquid-glass">
+        <span class="a11y-label">Cỡ chữ:</span>
+        <input type="range" id="font-scale-slider" min="100" max="150" step="5" value="100" class="scale-slider" />
+        <span id="font-scale-val" class="scale-val-badge">100%</span>
+        <button type="button" class="btn-a11y" id="toggle-contrast">◐ Tương phản</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-center-wrap">
+    <div class="auth-card liquid-glass">
+      <div style="text-align:center; margin-bottom:1.1rem;">
+        <span class="brand-logo-box" style="width:52px; height:52px; font-size:24px; background:#0F2439; margin-bottom:0.65rem;">🛡</span>
+        <h1 class="section-title" style="margin-bottom:0.2rem;">Đăng nhập Quản trị</h1>
+        <p style="color:var(--text-secondary); font-size:0.88em;">Khu vực nội bộ MedCare VN (chỉ tài khoản quản trị được cấp phép).</p>
+      </div>
+
+      <div id="admin-login-alert" class="auth-alert hidden"></div>
+
+      <form id="standalone-admin-login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-username">Tên đăng nhập quản trị</label>
+          <input type="text" id="admin-username" class="form-control" placeholder="Nhập tài khoản quản trị / DevOps" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Mật khẩu</label>
+          <input type="password" id="admin-password" class="form-control" placeholder="Nhập mật khẩu" required />
+        </div>
+        <button type="submit" class="btn-primary w-100 mt-1" style="background:#0F2439;">🔐 Đăng nhập Hệ thống</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="brand-credits">Powered by MedCare &nbsp;|&nbsp; Developed by TP TechLab’s team</p>
+    <p>Liên hệ tư vấn: <strong>0564067036</strong></p>
+  </footer>
+
+  <script src="js/admin.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "id": "/demo-mobileapp",
+  "name": "MedCare VN - Hỗ trợ Y tế Trực tuyến",
+  "short_name": "MedCare VN",
+  "description": "Ứng dụng tra cứu triệu chứng, bản đồ cơ thể và báo y tế chính thống thân thiện với người cao tuổi.",
+  "start_url": "/index.html#home",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#EEF6F5",
+  "theme_color": "#0D9488",
+  "lang": "vi",
+  "categories": [
+    "medical",
+    "health",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mô tả triệu chứng",
+      "short_name": "Triệu chứng",
+      "url": "/index.html#symptoms",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Bản đồ cơ thể",
+      "short_name": "Cơ thể",
+      "url": "/index.html#bodymap",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Báo y tế MedCare",
+      "short_name": "Báo y tế",
+      "url": "/index.html#news",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
